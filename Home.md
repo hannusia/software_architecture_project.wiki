@@ -23,8 +23,16 @@ python app.py
 ```
 
 #### Examples
+At first, we have 3 hazelcast members, and we added 5 tasks. We can see how they are distributed among members:
 
+![Hazelcast 3 Members](https://github.com/hannusia/software_architecture_project/blob/main/images/hz3.jpg)
 
+![HZ Manager 3 Members](https://github.com/hannusia/software_architecture_project/blob/main/images/hzMan3.jpg)
+
+After that we stop one member, and see that tasks are redistributed among remaining hazelcast members without loss: 
+![Hazelcast 2 Members](https://github.com/hannusia/software_architecture_project/blob/main/images/hz2.jpg)
+
+![HZ Manager 2 Members](https://github.com/hannusia/software_architecture_project/blob/main/images/hzMan2.jpg)
 
 ## Feedback service
 Displays feedbacks of other users and allows to submit your own feedback. It can be found at /feedback page. 
