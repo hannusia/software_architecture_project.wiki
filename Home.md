@@ -1,5 +1,31 @@
 Welcome to the software_architecture_project wiki!
 
+## Tasks service
+This service contains tasks themselves. You can add and remove tasks, and also go to feedback service. Login page redirects to this service. 
+
+It works with hazelcast, so whenever a new task is added or deleted, it is added/deleted from hazelcast. To run it, install hazelcast to docker and start a couple of hazelcast members (be sure to have docker downloaded and its service running, e.g. with `sudo systemctl start docker.service`): 
+```
+docker pull hazelcast/hazelcast:5.3.0      # pull hazelcast to docker
+docker network create hazelcast-network    # create hazelcast network (if it is created, skip this step)
+
+# start hazelcast members on different ports
+docker run --name first-memeber -it --network hazelcast-network --rm -e HZ_CLUSTERNAME=tasks -p 5701:5701 hazelcast/hazelcast:5.3.0
+docker run --name second-memeber -it --network hazelcast-network --rm -e HZ_CLUSTERNAME=tasks -p 5702:5701 hazelcast/hazelcast:5.3.0
+docker run --name third-memeber -it --network hazelcast-network --rm -e HZ_CLUSTERNAME=tasks -p 5703:5701 hazelcast/hazelcast:5.3.0
+
+# open hazelcast manager to see distribution of data etc. (it will be started on localhost port 8080)
+docker run --network hazelcast-network -p 8080:8080 hazelcast/management-center:latest-snapshot
+```
+
+Also note that it is important to install `hazelcast-python-client` to run code. Then you can run the service with the following line in tasks service folder:
+```
+python app.py
+```
+
+#### Examples
+
+
+
 ## Feedback service
 Displays feedbacks of other users and allows to submit your own feedback. It can be found at /feedback page. 
 
