@@ -8,10 +8,10 @@ On successful login, specific user get redirected to tasks microserice.
 To provide redundancy and high availability, database runs as replica set with 3 members in it and if any member gets disconnnected, database runs in read-only mode.
 
 To start service run start_mongo.sh script and python file
-'''
+```
 ./mongo_start.sh
 python login_microservice/authentication_service.py
-'''
+```
 
 ## Tasks service
 This service contains tasks themselves. You can add and remove tasks, and also go to feedback service. Login page redirects to this service. 
